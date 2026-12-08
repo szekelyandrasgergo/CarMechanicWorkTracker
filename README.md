@@ -25,14 +25,19 @@ This project is an administration system for a car repair shop, designed to keep
 - **Search:** The job list can be filtered by license plate (case-insensitive and ignoring hyphens/spaces) and by customer name. The customer list can be filtered by name.
 
 ## Running the Application
-1. Open the solution in Visual Studio or Rider.
-2. Set the `AutoSzerelo.Server` project as the startup project.
-3. Start the server (F5 or Run).
-4. Open `http://localhost:8001` in your browser (the exact port will be displayed in the server terminal).
+The project consists of two separate processes (client and server) that need to be started simultaneously.
 
-*(The server runs in Hosted mode, meaning it also serves the Blazor client, so you don't need to start it separately.)*
+1. Open the solution in Visual Studio or Rider.
+2. Set both the `AutoSzerelo.Server` and `AutoSzerelo.Client` projects as startup projects (in Rider, use the "Run Multiple Projects" / Multi-Launch feature).
+3. Start both projects.
+4. Open the client address in your browser: `http://localhost:5000`.
+5. The API runs in the background on `http://localhost:8001`, and communication is handled via CORS.
 
 ## Running Tests
 Tests can be run from Rider or from the terminal:
 ```bash
 dotnet test
+
+```
+## Author
+András Gergő Székely
