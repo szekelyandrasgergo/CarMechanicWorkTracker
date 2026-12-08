@@ -15,17 +15,25 @@ builder.Services.AddScoped<IScheduleService, ScheduleService>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowBlazorClient", policy =>
+    {
+        policy.WithOrigins("http://localhost:5000")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 var app = builder.Build();
+
+app.UseCors("AllowBlazorClient");
 
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-app.UseStaticFiles();
-app.UseBlazorFrameworkFiles();
-
 app.MapControllers();
-app.MapFallbackToFile("index.html"); 
 
 app.Run();
